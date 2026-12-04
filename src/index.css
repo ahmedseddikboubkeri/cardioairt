@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/landing.css";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono-clinical {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scrollbar styling for clinical dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-surface-muted);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-dim);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+@layer utilities {
+  /* Teal glow text */
+  .text-primary-glow {
+    color: var(--color-primary);
+    text-shadow: 0 0 24px var(--color-primary-glow);
+  }
+
+  /* Glass surface */
+  .glass-surface {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Primary glow button */
+  .btn-glow {
+    box-shadow: var(--btn-glow);
+  }
+  .btn-glow:hover {
+    box-shadow: var(--btn-glow-hover);
+  }
+
+  /* Card variants */
+  .card-research {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-elevated {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Subtle horizontal separator */
+  .separator {
+    border-top: 1px solid var(--border-dim);
+  }
+
+  /* Scan line animation for medical feel */
+  @keyframes scanline {
+    0% { transform: translateY(-100%); opacity: 0; }
+    5% { opacity: 1; }
+    95% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  /* ECG draw animation */
+  @keyframes ecg-draw {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Pulse ring */
+  @keyframes pulse-ring {
+    0% { transform: scale(0.95); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Fade in up */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+}
+
+/* Print optimization */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #172033 !important;
+  }
+  .no-print { display: none !important; }
+}

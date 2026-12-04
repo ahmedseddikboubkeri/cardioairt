@@ -1,0 +1,108 @@
+/* CardioAI design tokens: warm clinical paper (default) and dark instrument (optional). */
+:root {
+  /* Surfaces */
+  --bg-app: #F6F4EE;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #EFECE4;
+  --bg-surface-3: #E6E2D8;
+  --bg-surface-muted: #FAF9F5;
+
+  /* Brand: deep teal, used for primary actions and selection only */
+  --color-primary: #0E6B73;
+  --color-primary-dim: #0A5359;
+  --color-primary-glow: rgba(14, 107, 115, 0.18);
+  --color-primary-subtle: rgba(14, 107, 115, 0.07);
+  --color-navy: #13202B;
+  --color-cyan: #0E6B73;
+  --color-cyan-subtle: rgba(14, 107, 115, 0.07);
+  --color-cyan-border: rgba(14, 107, 115, 0.25);
+
+  /* Landing hero: dark medical surface */
+  --color-primary-on-dark: #63CFC4;
+  --color-text-on-dark-muted: #B9C8D3;
+  --color-navy-line: rgba(99, 207, 196, 0.22);
+
+  /* Clinical severity */
+  --color-normal: #15803D;
+  --color-warning: #B45309;
+  --color-abnormal: #B91C1C;
+  --color-advisory: #0E6B73;
+
+  /* Text */
+  --text-main: #13202B;
+  --text-secondary: #5B6876;
+  --text-muted: #7D8794;
+  --text-inverse: #FFFFFF;
+
+  /* Structure: hairlines over shadows */
+  --border-subtle: #DCD8CC;
+  --border-dim: #E8E4D9;
+  --border-surface: #E8E4D9;
+
+  /* Elevation: reserved for overlays such as popovers and dialogs */
+  --shadow-card: none;
+  --shadow-elevated: 0 6px 24px rgba(19, 32, 43, 0.1);
+  --shadow-glow-primary: none;
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --btn-glow: none;
+  --btn-glow-hover: none;
+
+  /* ECG paper */
+  --ecg-grid-minor: rgba(185, 28, 28, 0.09);
+  --ecg-grid-major: rgba(185, 28, 28, 0.2);
+  --ecg-trace: #13202B;
+  --ecg-trace-dim: rgba(19, 32, 43, 0.55);
+
+  /* 3D Scene */
+  --scene-bg: #0B1620;
+  --scene-ambient: #13202B;
+  color-scheme: light;
+}
+
+html.dark {
+  --bg-app: #071521;
+  --bg-surface: #102332;
+  --bg-surface-2: #152D40;
+  --bg-surface-3: #1A3550;
+  --bg-surface-muted: #0D1E2E;
+
+  --color-primary: #2DD4BF;
+  --color-primary-dim: #14B8A6;
+  --color-primary-glow: rgba(45, 212, 191, 0.18);
+  --color-primary-subtle: rgba(45, 212, 191, 0.08);
+  --color-cyan: #22D3EE;
+  --color-cyan-subtle: rgba(34, 211, 238, 0.1);
+  --color-cyan-border: rgba(34, 211, 238, 0.25);
+
+  --color-normal: #22D3A5;
+  --color-warning: #E9A23B;
+  --color-abnormal: #F05252;
+  --color-advisory: #60A5FA;
+
+  --text-main: #F1F5F9;
+  --text-secondary: #91A4B5;
+  --text-muted: #5B7388;
+  --text-inverse: #071521;
+
+  --border-subtle: rgba(45, 212, 191, 0.14);
+  --border-dim: rgba(145, 164, 181, 0.12);
+  --border-surface: rgba(255, 255, 255, 0.06);
+
+  --shadow-card: none;
+  --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.4);
+  --shadow-glow-primary: none;
+  --glass-bg: rgba(16, 35, 50, 0.92);
+  --btn-glow: none;
+  --btn-glow-hover: none;
+
+  --ecg-grid-minor: rgba(45, 212, 191, 0.08);
+  --ecg-grid-major: rgba(45, 212, 191, 0.18);
+  --ecg-trace: #2DD4BF;
+  --ecg-trace-dim: rgba(45, 212, 191, 0.6);
+  color-scheme: dark;
+}
+
+html, body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
